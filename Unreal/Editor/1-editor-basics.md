@@ -1,7 +1,6 @@
 - 최초작성: 26. 8. 17.
-- 최종수정: 26. 8. 18.
+- 최종수정: 26. 8. 19.
 - 에디터버전: 5.8.1
-- 프로젝트명: Blueprint
 
 ## 개요
 
@@ -11,7 +10,7 @@
 ## 언리얼 프로젝트 폴더의 구조
 
 ```text
-Blueprint/            # 프로젝트명
+(Project명)/          
 ├─ Config/
 ├─ Content/          
 ├─ DerivedDataCache/	# 에디터가 자동 생성     
@@ -50,7 +49,9 @@ UE4 Classic Layout을 사용할 시 왼쪽에 'Place Actors' 창을 통해 간�
 	- W: 이동
 	- E: 회전
 	- R: 스케일링
-- 편집카메라 이동: 마우스(우) 클릭 + WASD 
+- 편집카메라 이동: 마우스(우) 클릭 + WASD
+  - 우클릭 + E/Q: 편집카메라 상하 이동
+- 편집카메라 줌 인/아웃: 우클릭 + C/Z
 - 편집카메라 회전: 마우스 클릭 + 마우스 회전
 - 선택한 액터Focus: 액터 선택 후 + F
 - 선택한 액터 표면에 붙이기: 액터 선택 후 + End키
@@ -81,3 +82,6 @@ UE4 Classic Layout을 사용할 시 왼쪽에 'Place Actors' 창을 통해 간�
 ## 참고 자료
 
 - [한창민 언리얼 에디터 강의 - 01 에디터 기초](https://www.youtube.com/watch?v=rXJyCxPOa80&feature=youtu.be)
+- [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 1강 언리얼 소개와 언리얼 C++의 특징](https://www.ddazua.com/course/view.php?id=3539)
+- [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 2강 언리얼 설치와 프로젝트 생성](https://www.ddazua.com/course/view.php?id=3539)
+- [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 3강 액터에 대한 설명, 그리고 배치](https://www.ddazua.com/course/view.php?id=3539)
