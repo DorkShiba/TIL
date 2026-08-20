@@ -1,5 +1,5 @@
 - 최초작성: 26. 8. 19.
-- 최종수정: 26. 8. 19.
+- 최종수정: 26. 8. 20.
 - 에디터버전: 5.8.1
 
 ## 반복문(loop)
@@ -72,6 +72,55 @@ Hint: 문자열의 추가는 Append 노드 사용
  - 마지막 자릿수를 출력하고 나면 Num을 10으로 나눈 몫을 구해 마지막을 제외한 나머지 자리의 수들을 얻음
  - 이를 반복
 
+## 중첩 반복문
+
+루프 바디 안에 또 다른 루프가 있는 형태가 여러번 반복되는 모습을 말한다.
+![중첩 반복문 예시](../images/blueprint-loop-nested-loop.png)
+
+For문 두개를 이용해 만든 간단한 중첩 반복문 예시. Hello 출력을 0~3까지 4번 반복하는 반복문을 0~2까지 3회 반복하므로 Hello는 총 4 x 3 = 12회 출력된다.
+
+## 실습4 - 구구단 1
+출력 예시
+![예시](../images/blueprint-loop-prac4-ex.png)
+
+답안
+
+n단 출력 시 순서는
+
+- 출력 스트링 초기화
+- 1번째 인덱스(= n) * 2번째 인덱스 결과 저장
+- 출력 스트링 뒤에 곱셈식 병합
+- 2번째 인덱스 1~9 반복
+- 안쪽 반복문 종료 후 출력 스트링 출력
+
+![답안1](../images/blueprint-loop-prac4-ans1.png)
+- 바깥 반복문의 인덱스는 2~9
+- 출력 스트링 초기화
+
+![답안2](../images/blueprint-loop-prac4-ans2.png)
+- 안쪽 반복문의 인덱스는 1~9
+- 두 인덱스를 곱해 결과 저장
+
+![답안3](../images/blueprint-loop-prac4-ans3.png)
+- 출력 스트링 뒤에 (현재 인덱스 1) x (현재 인덱스 2) = (결과)를 병합
+
+![답안4](../images/blueprint-loop-prac4-ans4.png)
+- 안쪽 반복문이 끝난 후 출력 스트링을 출력
+- 2단 -> 3단 -> 4단 ... 의 순으로 출력됨
+
+## 실습 5 - 구구단 2
+출력 예시
+![예시](../images/blueprint-loop-prac5-ex.png)
+
+답안
+
+- 실습 4와는 달리 첫번째 출력에서 인덱스1이 아닌 인덱스2가 고정되어 있다.
+- 따라서, 바깥쪽 루프의 인덱스를 인덱스2로, 안쪽 루프의 인덱스를 인덱스1으로 설정한다.
+- 그 후 과정은 실습 4와 동일하다.
+
+![답안](../images/blueprint-loop-prac5-ans.png)
+
 ## 참고자료
 - [한창민 언리얼 에디터 강의 - 05 반복문](https://www.youtube.com/watch?v=wnEUyYfc4_4)
+- [한창민 언리얼 에디터 강의 - 06 중첩반복문](https://www.youtube.com/watch?v=v5tRVmZN5KI)
 - [게임 만드는 건물주 티스토리 블로그 - [UE5/언리얼5] 블루프린트(BluePrint)튜토리얼 - while, for, for-break #7](https://tithingbygame.tistory.com/9)
