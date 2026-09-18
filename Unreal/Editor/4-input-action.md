@@ -1,5 +1,5 @@
 - 최초작성: 26. 8. 28.
-- 최종수정: 26. 8. 28.
+- 최종수정: 26. 9. 18.
 - 에디터버전: 5.8.1
 
 ## 서론
@@ -17,6 +17,8 @@ Value Type을 보면 Digital(bool), Axis1D(float), Axis2D(Vector2D), Axis3D(Vect
 디지털은 눌렸는지 여부, 플로트는 1차원 스칼라값, 벡터 2D와 벡터는 2차원, 3차원 값이다.
 이동을 담당하는 인풋 액션인 경우, 보통 앞뒤와 좌우 이동을 관리해야 하므로 벡터2D를 사용한다.
 
+적절하게 인풋 액션을 설정해 VSIA_Move라는 이름으로 생성했다.
+
 ## Input Mapping Context
 어떤 입력이 있는지를 인풋 액션으로 정의한다면 구체적으로 어떤 입력을 받아야 하는지는 인풋 매핑 컨텍스트로 정의할 수 있다.
 컨텐츠 브라우저에 우클릭 -> Input -> Input Mapping Context로 생성 가능하다.
@@ -33,6 +35,8 @@ W는 위쪽이동이므로 모디파이어에서 Swizzle Input Axis Values를 �
 S는 아래쪽 이동이므로 Swizzle Input Axis Values와 Negate를 같이 넣어준다.
 
 Modifiers 위의 Trigger는 어느 타이밍에 입력이 발동될 것인가를 정의한다. Down은 일정 수치 이상 눌렸을때, Hold는 길게 누름, Hold and Release는 길게 눌렀다가 뗄 때 등 여러 기준이 존재한다.
+
+VSIM_InGame이란 이름으로 생성했다.
 
 ## 참고 자료
 
