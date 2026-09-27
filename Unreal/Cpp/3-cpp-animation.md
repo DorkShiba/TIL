@@ -1,5 +1,5 @@
 - 최초작성: 26. 9. 19.
-- 최종수정: 26. 9. 26.
+- 최종수정: 26. 9. 27.
 - 에디터버전: 5.8.2
 
 ## 서론
@@ -44,6 +44,9 @@ VSAnim 헤더파일의 초기상태이다.
 
 ![헤더 작성](../images/cpp-anim-instance-anim-header-write.png)
 작성 후의 헤더파일이다.
+
+![스크립트 작성](../images/cpp-animation-bp-anim-script-edit.png)
+cpp 스크립트는 위와 같이 작성하였다.
 
 ## 블렌드 스페이스
 캐릭터의 이동속도에 따라 가만있기 -> 걷기 -> 달리기 순으로 애니메이션을 변화시키고자 하였다. 우선 캐릭터의 이동속도가 빠른 편이라 이동속도를 조금 줄여주었다.
@@ -96,7 +99,48 @@ VSAnim 헤더파일의 초기상태이다.
 엔트리 노드의 가장자리 클릭 후 OnGround에 드래그하여 화살표를 연결해주었다.
 유니티의 Animator의 스테이트 머신과 굉장히 유사하다는 생각을 하게 되었다.
 
+## 속도를 감지하는 애니메이션
+현재 상태에서 에디터를 플레이해보면 블렌더 스페이스를 만들기 전과 마찬가지로 Idle 애니메이션이 재생되는 상태로 캐릭터의 위치만 변한다.
+즉, 애니메이션이 캐릭터의 속도를 감지하게 하는 과정이 필요하다.
+
+이전에 만든 애니메이션 블루프린트인 VSPlayerAnim을 열어 Base Locomotion 스테이트 머신을 펼쳐보면 아래처럼 전에 설정한 블렌더 애니메이션이 적용되고 있음을 볼 수 있다.
+![베이스 로코모션](../images/cpp-animation-base-locomotion.png)
+
+왼쪽의 블렌드 스페이스 노드를 클릭해 오른쪽 디테일 탭을 살펴보면
+![디테일](../images/cpp-animation-base-locomotion-detail.png)
+MoveSpeed를 어떻게 관리할지(핀으로 지정할지, 다이나믹 밸류로 설정해 외부에서 설정할지, 이벤트 콜을 할지 등)를 정할 수 있다.
+
+다만, VSAnim에서 정의한 변수인 speed나 isJump는 없었는데 이는 VSPlayerAnim의 부모클래스가 Anim Instance이기 때문이다.
+따라서 부모를 바꿔줄 필요가 있었다.
+![부모 변경](../images/cpp-animation-bp-anim-reparent.png)
+위 사진과 같이 Reparent Blueprint를 클릭하여 VSAnim으로 부모를 재설정할 수 있었다.
+
+![디테일 2](../images/cpp-animation-base-locomotion-detail2.png)
+부모를 변경하고 나니 MoveSpeed 설정 칸에 프로퍼티로 정의했던 speed와 isJump가 추가되었음을 확인할 수 있었다.
+
+실행하니 속도에 따라 걷기로 서서히 변화하는 모습을 볼 수 있었다.
+
+## 낙하감지
+현재는 실행하면 스폰된 캐릭터가 낙하할 때 Idle 애니메이션 상태로 낙하하는 모습을 볼 수 있다.
+발 아래에 땅이 있는지를 감지해 낙하 애니메이션을 재생하고자 한다.
+
+VSPlayerAnim의 Base Locomotion SM에 떨어지는 애니메이션인 MM_Fall_Loop를 추가해 OnAir라는 상태로 추가해주었다.
+![온에어 추가](../images/cpp-animation-base-locomotion-onair-add.png)
+
+그 후 땅에 있는 상태와 공중에 있는 상태는 서로 오갈 수 있어야 하므로 OnGround -> OnAir 트랜지션과 OnAir -> OnGround 트랜지션을 각각 추가해주었다.
+![트랜지션](../images/cpp-animation-base-locomotion-onair-transition.png)
+
+트랜지션 옆의 위아래 화살표로 트랜지션 룰을 설정할 수 있었다.
+OnGround > OnAir 트랜지션 옆의 화살표 버튼을 더블클릭해 룰을 펼쳐보니 스테이트를 펼쳤을 때와 비슷한 모습이 나왔는데, 시작 노드에 Can Enter Transition이라는 불리언 핀이 있었다.
+![트랜지션 룰](../images/cpp-animation-base-locomotion-onair-transition-rule.png)
+OnGround에서 MoveSpeed를 speed로 지정해준 것처럼 여기도 isJump로 지정하였다.
+
+OnAir > OnGround 트랜지션의 경우 룰이 조금 달라진다.
+isJump가 False일 때 전환되어야 하는데, 이를 위해 언리얼 블루프린트 수업에서 배웠던 것처럼 빈공간을 우클릭해 isJump의 게터를 가져온 다음 NOT 연산자 노드를 사용해 룰을 구현하였다.
+![트랜지션 룰2](../images/cpp-animation-base-locomotion-onair-transition-rule2.png)
+
 ## 참고 자료
 
 - [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 12강 애님 인스턴스 클래스 생성과 적용](https://www.ddazua.com/course/view.php?id=3539)
 - [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 13강 블렌드 스페이스와 스테이트 머신](https://www.ddazua.com/course/view.php?id=3539)
+- [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 14강 속도를 감지하는 애니메이션](https://www.ddazua.com/course/view.php?id=3539)
