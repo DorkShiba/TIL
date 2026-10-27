@@ -42,44 +42,6 @@ BP_TopDownCharacter에서 기존에 컴포넌트로 들어가있던 WeaponBaseCo
 
 ![테스트](../images/cpp-spawnactor-5.gif)
 
-#### 몬스터 AI 컨트롤러 생성
-몬스터의 동작을 담당하는 AI 컨트롤러를 만들어주었다.
-C++ 폴더에서 aicontroller 클래스를 상속하여 DefaultMonsterAI란 이름으로 만들어주었다.
-
-![헤더파일](../images/cpp-aicontroller-5.png)
-헤더파일엔 생성자와 틱 이벤트만 먼저 정의해주고 스크립트를 작성하였다.
-
-![스크립트](../images/cpp-aicontroller-6.png)
-생성자에서는 틱 이벤트를 사용하기 위해 활성화를 해주었다.
-틱 이벤트에서는 플레이어 컨트롤러를 이용해 플레이어 캐릭터와 나(몬스터)의 무브먼트 컴포넌트를 이용하여 방향 벡터를 생성해 간단한 이동로직을 작성하였다.
-싱글플레이 게임이므로 GetFirstPlayerController 함수를 사용하였다.
-
-![컨트롤러 등록](../images/cpp-aicontroller-7.png)
-만든 ai 컨트롤러를 사용 중인 몬스터인 BP_BasicMonster에 등록한다.
-디테일 탭의 Pawn 패널에서 AI Controller Class에 방금 만든 DefaultMonsterAI를 등록해주었다.
-
-## 테스트
-레벨에 BP_BasicMonster를 몇 개 배치한 후 테스트 플레이를 해보니 몬스터들이 잘 따라오는 것을 볼 수 있었다.
-![테스트](../images/cpp-aicontroller-8.gif)
-
-테스트 영상을 보면 몬스터들이 캐릭터를 바라보지 않고 이상한 방향을 바라보고 있다.
-
-#### 몬스터 수정
-BP_BasicMonster에서 풀 블루프린트 에디터를 사용하여 문제를 고쳐주었다.
-![풀 에디터](../images/cpp-aicontroller-9.png)
-![풀 에디터 2](../images/cpp-aicontroller-10.png)
-언리얼 블루프린트 수업에서 블루프린트를 다룰 때 보던 에디터 창이 나타났다.
-
-![뷰포트](../images/cpp-aicontroller-11.png)
-뷰포트로 가서 보니 메쉬가 캡슐보다 살짝 위로 떠 있는데다 방향도 캡슐방향과 맞지 않았다.
-그래서 아래로 살짝 내려주고 회전시켜서 캡슐과 맞춰주었다.
-![수정 후](../images/cpp-aicontroller-12.png)
-
-또한 몬스터의 속도가 빠르다고 판단해 캐릭터 무브먼트 컴포넌트에서 최대 걷기 속도를 300으로 설정하였다.
-
-![테스트 2](../images/cpp-aicontroller-13.gif)
-몬스터들이 제대로 플레이어를 바라보며 느린 속도로 다가오는 것을 볼 수 있다.
-
 ## 참고 자료
 
-- [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 17강 다가오는 AI 컨트롤러 제작하기](https://www.ddazua.com/course/view.php?id=3539)
+- [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 18강 실시간으로 액터 생성하기](https://www.ddazua.com/course/view.php?id=3539)
