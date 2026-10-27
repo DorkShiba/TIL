@@ -1,3 +1,4 @@
 Unreal/images/blueprint-communication-prac2-prob2.gif filter=lfs diff=lfs merge=lfs -text
 Unreal/images/cpp-aicontroller-13.gif filter=lfs diff=lfs merge=lfs -text
 Unreal/images/cpp-aicontroller-8.gif filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text

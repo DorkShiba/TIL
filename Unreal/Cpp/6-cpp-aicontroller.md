@@ -1,5 +1,5 @@
 - 최초작성: 26. 10. 9.
-- 최종수정: 26. 10. 9.
+- 최종수정: 26. 10. 18.
 - 에디터버전: 5.8.2
 
 ## 서론
@@ -67,6 +67,37 @@ BP_BasicMonster에서 풀 블루프린트 에디터를 사용하여 문제를 �
 ![테스트 2](../images/cpp-aicontroller-13.gif)
 몬스터들이 제대로 플레이어를 바라보며 느린 속도로 다가오는 것을 볼 수 있다.
 
+## 장애물 돌아서 가기
+현재 몬스터 AI는 몬스터와 플레이어 사이에 장애물이 있더라도 장애물로 돌진하도록 동작한다. 따라서, 장애물이 앞에 있으면 우회해서 플레이어에게 접근하도록 수정하고자 한다.
+
+DefaultMonsterAI와 같은 AIController는 기본적으로 AI 요소를 구성요소로 갖고 있다. MoveTo- 함수로 이를 사용할 수 있는데, MoveToActor는 대상이 되는 액터로, MoveToLocation은 대상이 되는 지점으로 이동하는 함수이다.
+```C++
+EPathFollowingRequestResult::Type MoveToActor(AActor* Goal, float AcceptanceRadius = -1, bool bStopOnOverlap = true,
+		bool bUsePathfinding = true, bool bCanStrafe = true,
+		TSubclassOf<UNavigationQueryFilter> FilterClass = {}, bool bAllowPartialPath = true);
+```
+파라미터
+- AcceptanceRadius: 충분히 접근했다고 판단되는 반경
+- bStopOnOverlap: 겹치면 정지할 것인지
+- bUsePathfinding: 접근할 때 내비게이션 경로 정보를 사용할 것인지
+- bCanStrafe: bAllowStrafe 플래그를 켤 것인지
+  - bAllowStrafe는 이동 도중 Strafe(사전상 폭격이란 뜻)를 가능케 할 것인지 나타내는 플래그인데 어떤 의미인지는 잘 모르겠다.
+- FilterClass: 경로 찾기를 할 때 사용할 내비게이션 클래스를 위한 필터
+- bAllowPartialPath: 목표에 다가갈 수 없을 때 불완전한 경로라도 사용할 것인지
+
+여기서는 기존의 무브먼트컴포넌트를 사용한 이동 로직을 주석처리하고, 일단 목표 액터만 target으로 지정해주었다.
+
+빌드 후 실행하면 몬스터들이 움직이지 않는 것을 볼 수 있다.
+
+이는 내비게이션이 활성화되지 않았기 때문으로, 액터 퀵슬롯에서 Volumes > Nav Mesh Bounds Volume으로 활성화가 가능하다.
+정확히는 해당 볼륨 내의 영역에서 내비게이션이 사용가능한 상태가 되는 것이다.
+![볼륨 설정](../images/cpp-aicontroller-14.png)
+
+위와 같이 볼륨을 설정해주고 실행한 결과
+![테스트 결과](../images/cpp-aicontroller-15.gif)
+몬스터들이 큐브를 피해서 접근해오는 모습을 볼 수 있었다.
+
 ## 참고 자료
 
 - [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 17강 다가오는 AI 컨트롤러 제작하기](https://www.ddazua.com/course/view.php?id=3539)
+- [조혁진 뱀파이어 서바이벌로 배우는 언리얼 C++ - 18강 실시간으로 액터 생성하기](https://www.ddazua.com/course/view.php?id=3539)
